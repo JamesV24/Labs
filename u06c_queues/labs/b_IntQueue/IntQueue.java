@@ -32,18 +32,28 @@ public class IntQueue
 	}
 
 	public int remove()
-	{
-		return 0;
-	}
+	{   
+		Integer removed = poll();
+
+    	if (removed == null) {
+        	throw new NoSuchElementException();
+    	}
+
+    	return removed;
+   }
+
 
 	public boolean isEmpty()
 	{
-		return false;
+		return (size == 0);
 	}
 
 	public int peek()
 	{
-		return 0;
+ 		if (isEmpty()) {
+        	return null;
+		}
+		return myQueue[0];
 	}
 
 	public String toString()
